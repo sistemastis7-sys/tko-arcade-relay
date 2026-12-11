@@ -66,7 +66,7 @@ wss.on("connection", (ws) => {
                 if (room.hostWs && room.hostWs.readyState === WebSocket.OPEN) {
                     room.hostWs.send(JSON.stringify({ type: "guest-joined", code }));
                 }
-            } else if (msg.type === "mirror-join" || msg.type === "p2-input") {
+            } else if (msg.type === "mirror-join" || msg.type === "p2-input" || msg.type === "webrtc-signal") {
                 const room = ws.roomCode ? rooms.get(ws.roomCode) : null;
                 if (!room) return;
                 const target = ws.role === "host" ? room.guestWs : room.hostWs;
